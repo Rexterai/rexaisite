@@ -89,6 +89,7 @@ export default {
       },
       body: JSON.stringify({
         from: env.RESEND_FROM_EMAIL,
+        ...(env.RESEND_REPLY_TO ? { reply_to: env.RESEND_REPLY_TO } : {}),
         to: [email],
         subject: 'Welcome to rex.ai',
         html: `<div style="font-family:Arial,sans-serif;line-height:1.6;color:#171717"><h1>Welcome to rex.ai</h1><p>Thanks for your interest in rex.ai. We’re excited to have you with us.</p><p>Find more here:</p><ul><li><a href="${safeSite}/">rex.ai home</a></li><li><a href="${safeSite}/story">Our story</a></li><li><a href="${safeSite}/pricing">Plans and pricing</a></li><li><a href="${safeSite}/launch">Launch countdown</a></li></ul><p>We’ll share more as launch approaches.</p><p>— The rex.ai team</p></div>`,
