@@ -48,13 +48,17 @@ export default {
       return json({ error: 'Expected JSON.' }, 415, origin);
     }
 
-    const length = Number(request.headers.get('content-length') || 0);
-    if (length > 4096) return json({ error: 'Request too large.' }, 413, origin);
-
     let payload;
     try {
-      payload = await request.json();
+      const body = await request.text();
+      if (new TextEncoder().encode(body).length > 4096) {
+        return json({ error: 'Request too large.' }, 413, origin);
+      }
+      payload = JSON.parse(body);
     } catch {
+      return json({ error: 'Invalid request.' }, 400, origin);
+    }
+    if (!payload || typeof payload !== 'object') {
       return json({ error: 'Invalid request.' }, 400, origin);
     }
 
@@ -66,6 +70,10 @@ export default {
     const email = typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : '';
     if (email.length > 254 || !emailPattern.test(email)) {
       return json({ error: 'Enter a valid email address.' }, 400, origin);
+    }
+    const rateLimit = await env.WELCOME_RATE_LIMITER.limit({ key: email });
+    if (!rateLimit.success) {
+      return json({ error: 'Please wait a minute before requesting another email.' }, 429, origin);
     }
     if (!env.RESEND_API_KEY || !env.RESEND_FROM_EMAIL || !env.PUBLIC_SITE_URL) {
       return json({ error: 'Email greetings are not configured yet.' }, 503, origin);

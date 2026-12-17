@@ -6,3 +6,11 @@ compatibility_date = "2026-12-17"
 ALLOWED_ORIGIN = "https://rexterai.github.io"
 PUBLIC_SITE_URL = "https://rexterai.github.io/rexaisite"
 # Set RESEND_FROM_EMAIL to an address on a verified domain in the Cloudflare dashboard.
+
+[[ratelimits]]
+name = "WELCOME_RATE_LIMITER"
+namespace_id = "2026121701"
+
+  [ratelimits.simple]
+  limit = 1
+  period = 60

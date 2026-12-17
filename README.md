@@ -17,7 +17,7 @@ It also includes a 404 route handler so direct links to pages continue to work o
 ## Welcome email setup
 
 The welcome-email form calls the server-side Cloudflare Worker in `worker/`. GitHub Pages cannot safely store a Resend API key.
-To enable sending, deploy the Worker, add `RESEND_API_KEY` and `RESEND_FROM_EMAIL` as Worker secrets, then set the GitHub Actions repository variable `SIGNUP_API_URL` to the Worker URL and redeploy the Pages workflow. `RESEND_FROM_EMAIL` must use a domain verified in Resend. The form sends one greeting with links to the home, story, pricing, and launch pages; it does not store addresses or subscribe visitors to a mailing list.
+To enable sending, verify your sending domain in Resend, then add these repository secrets under **Settings → Secrets and variables → Actions**: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `RESEND_API_KEY`, and `RESEND_FROM_EMAIL`. Run the **Deploy rex.ai welcome-email service** workflow, set the repository variable `SIGNUP_API_URL` to its Worker URL, and rerun the Pages workflow. The sender address must use a domain verified in Resend. The form sends one greeting with links to the home, story, pricing, and launch pages, limits each email address to one request per minute, and does not store addresses or subscribe visitors to a mailing list.
 
 ## Development
 ```bash
